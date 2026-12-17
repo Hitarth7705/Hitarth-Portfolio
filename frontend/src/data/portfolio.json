@@ -1,0 +1,28 @@
+{
+  "profile": {
+    "name": "Hitarth Purani",
+    "headline": "Full-stack developer.",
+    "tagline": "Building digital experiences with purpose.",
+    "bio": "I'm an MCA student and aspiring full-stack developer who enjoys turning ideas into usable, thoughtfully designed web applications. My current focus is the MERN stack and solving real-world problems.",
+    "location": "India",
+    "availability": "Open to opportunities",
+    "photoUrl": "",
+    "resumeUrl": "",
+    "github": "https://github.com/Hitarth7705",
+    "linkedin": "",
+    "email": "",
+    "instagram": "",
+    "education": [{"title":"Master of Computer Applications (MCA)","subtitle":"Postgraduate studies","period":"Pursuing","description":"Software engineering, full-stack development and applied computer science."},{"title":"Bachelor of Computer Applications (BCA)","subtitle":"Undergraduate studies","period":"Completed","description":"Foundations of programming, databases and web application development."}]
+  },
+  "projects": [
+    {"slug":"smart-interview","title":"Smart Interview Preparation Platform","category":"EdTech","summary":"A preparation workspace for coding practice, DSA, MCQs and interview questions with spaced repetition.","description":"Built with MERN to support structured interview preparation. The platform brings together coding practice using Monaco and Judge0, question categories, MCQ quizzes, spaced repetition and learner progress. Quiz proctoring includes tab switching and fullscreen checks.","stack":["React","Node.js","Express","MongoDB","JWT","Judge0"],"github":"https://github.com/Hitarth7705/Smart_Interview_Preparation_Platform","demo":"https://smart-interview-preparation-platfor-gules.vercel.app/login","imageUrl":"","visual":"code","status":"Active development","featured":true,"order":1},
+    {"slug":"musepath","title":"MusePath","category":"Culture & Travel","summary":"A digital museum guide with QR-based exhibit discovery, audio narration and personalized tours.","description":"An interactive museum experience with searchable exhibits, QR scanning, visitor favorites and tour-building. A management dashboard supports exhibit and visitor feedback administration.","stack":["React","Express","MongoDB","Node.js"],"github":"https://github.com/Hitarth7705/MusePath","demo":"https://musepath-three.vercel.app/","imageUrl":"","visual":"museum","status":"Built","featured":true,"order":2},
+    {"slug":"money-tracker","title":"Money Tracker","category":"FinTech","summary":"Personal finance management with transaction reporting, charts, savings goals and a tax estimator.","description":"My BCA project built using ASP.NET Web Forms and SQL Server. It includes transaction management, financial dashboards, PDF and Excel reporting, goals, net worth tracking and bank statement import.","stack":["ASP.NET","C#","SQL Server"],"github":"","demo":"","imageUrl":"","visual":"finance","status":"Built","featured":false,"order":3},
+    {"slug":"kreolculture","title":"KreolCulture","category":"Community","summary":"A cultural storytelling platform with public discovery, contributor tools and administration.","description":"A multi-application MERN project for discovering and sharing cultural stories. It is designed around a public website, user panel and web admin for content management.","stack":["React","Vite","Express","MongoDB"],"github":"","demo":"","imageUrl":"","visual":"community","status":"In development","featured":false,"order":4},
+    {"slug":"finpilot","title":"FinPilot","category":"FinTech","summary":"A next-generation MERN personal finance platform exploring improved financial management.","description":"A planned evolution of my earlier finance tracker, focused on a modern MERN architecture and practical personal finance tools. Development is in progress.","stack":["React","MongoDB","Express","Node.js"],"github":"","demo":"","imageUrl":"","visual":"finance","status":"In development","featured":false,"order":5}
+  ],
+  "skills": [{"name":"React","group":"Frontend"},{"name":"JavaScript","group":"Frontend"},{"name":"HTML & CSS","group":"Frontend"},{"name":"Vite","group":"Frontend"},{"name":"Node.js","group":"Backend"},{"name":"Express.js","group":"Backend"},{"name":"JWT & REST APIs","group":"Backend"},{"name":"C# / ASP.NET","group":"Backend"},{"name":"MongoDB","group":"Databases"},{"name":"SQL Server","group":"Databases"},{"name":"Git & GitHub","group":"Tools"},{"name":"Postman","group":"Tools"},{"name":"Vercel","group":"Tools"},{"name":"Render","group":"Tools"}],
+  "certifications": [{"title":"Prompt Engineering for ChatGPT","issuer":"Vanderbilt University","date":"","url":"","imageUrl":""},{"title":"Git and GitHub","issuer":"IBM","date":"","url":"","imageUrl":""}],
+  "experience": [],
+  "posts": []
+}

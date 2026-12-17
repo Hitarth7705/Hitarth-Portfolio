@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: hitarth-portfolio
+    runtime: node
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: 22.15.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CLIENT_ORIGINS
+        sync: false

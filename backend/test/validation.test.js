@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateSection,contactSchema,detectMedia} from '../src/validation.js';
+import {defaults,publicPortfolio} from '../src/content.js';
+test('all bundled content validates',()=>{for(const [k,v] of Object.entries(defaults))assert.deepEqual(validateSection(k,v),v);});
+test('duplicate slugs are rejected',()=>assert.throws(()=>validateSection('projects',[defaults.projects[0],defaults.projects[0]])));
+test('unsafe URLs are rejected',()=>assert.throws(()=>validateSection('profile',{...defaults.profile,github:'javascript:alert(1)'})));
+test('unknown sections are rejected',()=>assert.throws(()=>validateSection('__proto__',{})));
+test('private posts are not exposed',()=>assert.deepEqual(publicPortfolio({...defaults,posts:[{published:false},{published:true}]}).posts,[{published:true}]));
+test('contact validation rejects invalid email and empty message',()=>assert.throws(()=>contactSchema.parse({name:'Test',email:'invalid',subject:'Hi',message:''})));
+test('file signatures reject SVG and accept PDF',()=>{assert.equal(detectMedia(Buffer.from('<svg>')),null);assert.equal(detectMedia(Buffer.from('%PDF-1.7')),'application/pdf');});
