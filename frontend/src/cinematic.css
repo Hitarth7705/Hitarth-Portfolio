@@ -1,0 +1,1337 @@
+/* ========================================
+   CINEMATIC MONOCHROME PORTFOLIO
+======================================== */
+
+.public-portfolio {
+  --background: #090909;
+  --card: #121212;
+  --accent: #f4f4f1;
+  --text-primary: #f4f4f1;
+  --text-secondary: #a3a3a3;
+  --border: #303030;
+  --accent-glow: #ffffff12;
+  --radius: 22px;
+
+  min-height: 100vh;
+  color: var(--text-primary);
+  background: radial-gradient(
+    ellipse at 50% 7%,
+    #1b1b1b 0%,
+    #090909 40%,
+    #090909 100%
+  );
+  isolation: isolate;
+}
+
+.public-portfolio * {
+  scrollbar-color: #555 #111;
+}
+
+.public-portfolio ::selection {
+  background: #e7e7e7;
+  color: #080808;
+}
+
+.public-portfolio :is(
+  a,
+  button,
+  input,
+  textarea,
+  select
+):focus-visible {
+  outline-color: #f5f5f1;
+}
+
+/* ========================================
+   CONTAINER & NAVIGATION
+======================================== */
+
+.public-portfolio .container,
+.public-portfolio .nav-shell {
+  max-width: 1320px;
+  padding-inline: 34px;
+}
+
+.public-portfolio .header {
+  background: #0a0a0adc;
+  border-color: #2b2b2b;
+}
+
+.public-portfolio .nav-shell {
+  padding-block: 19px;
+}
+
+.public-portfolio .brand {
+  letter-spacing: -0.055em;
+  font-size: 23px;
+}
+
+.public-portfolio .brand img {
+  filter: grayscale(1);
+}
+
+.public-portfolio .brand span span {
+  color: #777;
+}
+
+.public-portfolio .nav-links {
+  gap: 3px;
+}
+
+.public-portfolio .nav-links a {
+  color: #aaa;
+  border-radius: 7px;
+  font-size: 13px;
+  padding: 10px 15px;
+}
+
+.public-portfolio .nav-links a:hover,
+.public-portfolio .nav-links a.active {
+  background: #262626;
+  color: #fff;
+}
+
+.public-portfolio .nav-cta {
+  color: #f5f5f5;
+  border: 1px solid #4d4d4d;
+  border-radius: 7px;
+  padding: 10px 14px;
+}
+
+.public-portfolio .nav-cta:hover {
+  background: #efefef;
+  color: #111;
+}
+
+.public-portfolio .mobile-toggle {
+  color: #fff;
+}
+
+/* ========================================
+   HOME
+======================================== */
+
+.public-portfolio .home {
+  padding-top: 36px;
+  padding-bottom: 64px;
+}
+
+.public-portfolio .home-top {
+  margin-bottom: 16px;
+}
+
+.public-portfolio .home-top p {
+  font-size: 11px;
+  color: #b5b5b5;
+  letter-spacing: 0.015em;
+}
+
+.public-portfolio .status-dot {
+  background: #f4f4f4;
+  box-shadow: 0 0 12px #fffa;
+}
+
+.public-portfolio .status-dot::after {
+  border-color: #bcbcbc;
+}
+
+/* ========================================
+   BENTO GRID
+======================================== */
+
+.public-portfolio .bento {
+  grid-template-columns:
+    repeat(12, minmax(0, 1fr));
+
+  gap: 12px;
+  perspective: 1700px;
+}
+
+/* ========================================
+   INTERACTIVE 3D CARDS
+======================================== */
+
+.public-portfolio .card {
+  --px: 0px;
+  --py: 0px;
+  --shine: 0;
+
+  background: linear-gradient(
+    146deg,
+    #191919 0%,
+    #111111 55%,
+    #101010 100%
+  );
+
+  border-color: #313131;
+  border-radius: var(--radius);
+  color: var(--text-primary);
+
+  box-shadow: 0 12px 34px #0003;
+
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.public-portfolio .card::before {
+  z-index: 1;
+
+  background: radial-gradient(
+    260px circle at
+      var(--x, -999px)
+      var(--y, -999px),
+    #ffffff19,
+    transparent 75%
+  );
+
+  opacity: var(--shine);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.public-portfolio .card:hover {
+  border-color: #787878;
+  box-shadow: 0 24px 54px #0007;
+  z-index: 2;
+}
+
+.public-portfolio .card:hover::before {
+  opacity: var(--shine);
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.public-portfolio .hero {
+  grid-column: span 7;
+  min-height: 512px;
+  padding: 48px 42px 22px;
+
+  background: linear-gradient(
+    118deg,
+    #161616 10%,
+    #0d0d0d 60%,
+    #1d1d1d 100%
+  );
+}
+
+.public-portfolio .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+
+  background: repeating-linear-gradient(
+    0deg,
+    #ffffff00 0 3px,
+    #ffffff 4px 5px
+  );
+
+  opacity: 0.018;
+  pointer-events: none;
+}
+
+.public-portfolio .hero-decor {
+  top: -5%;
+  right: -44%;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+
+  background:
+    repeating-radial-gradient(
+      circle,
+      transparent 0 18px,
+      #ffffff14 19px 20px,
+      transparent 21px 34px
+    ),
+    radial-gradient(
+      circle,
+      #bcbcbc24 0%,
+      #ffffff00 70%
+    );
+
+  mask-image: linear-gradient(
+    145deg,
+    transparent 12%,
+    #000 50%
+  );
+
+  transform: translate(
+    var(--px),
+    var(--py)
+  );
+
+  opacity: 0.7;
+}
+
+.public-portfolio .hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+}
+
+.public-portfolio .eyebrow {
+  color: #c9c9c9;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.115em;
+}
+
+.public-portfolio .hero-line {
+  width: 26px;
+  height: 1px;
+  display: inline-block;
+  background: #d7d7d7;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+.public-portfolio .hero h1 {
+  font-size: clamp(58px, 6.4vw, 108px);
+  line-height: 0.92;
+  letter-spacing: -0.085em;
+  max-width: 100%;
+  margin: 30px 0 20px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.public-portfolio .hero h1 span {
+  color: #777;
+}
+
+.public-portfolio .hero-lead {
+  font-size: clamp(21px, 2.25vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  color: #e8e8e6;
+  margin-top: 0;
+}
+
+.public-portfolio .hero-bio {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 16px;
+  max-width: 580px;
+}
+
+.public-portfolio .hero-actions {
+  margin-top: 26px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.public-portfolio .button {
+  border-radius: 7px;
+  font-size: 13px;
+  padding: 13px 18px;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.public-portfolio .button.primary {
+  color: #101010;
+  background: #f1f1ef;
+  border-color: #f1f1ef;
+}
+
+.public-portfolio .button.primary:hover {
+  background: #bebebe;
+  border-color: #bebebe;
+}
+
+.public-portfolio .button.secondary {
+  background: #171717;
+  border-color: #4c4c4c;
+  color: #f1f1f1;
+}
+
+.public-portfolio .button.secondary:hover {
+  border-color: #d7d7d7;
+  background: #313131;
+}
+
+.public-portfolio .button:not(:disabled):hover {
+  transform: translateY(-3px);
+}
+
+.public-portfolio .hero-footer {
+  border-color: #343434;
+  margin-top: 32px;
+  padding-top: 17px;
+
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+
+.public-portfolio .hero-footer span,
+.public-portfolio .hero-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.public-portfolio .hero-footer a:hover {
+  color: white;
+}
+
+.public-portfolio .hero-footer svg {
+  color: #e1e1e1;
+}
+
+/* ========================================
+   PROFILE PORTRAIT
+======================================== */
+
+.public-portfolio .portrait {
+  grid-column: span 5;
+  min-height: 512px;
+  background: #101010;
+  padding: 0;
+}
+
+.public-portfolio .avatar-art {
+  position: relative;
+  flex: 1;
+  min-height: 325px;
+
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #4b4b4b,
+    #242424 40%,
+    #0e0e0e 78%
+  );
+}
+
+.public-portfolio .avatar-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+
+  background: linear-gradient(
+    0deg,
+    #080808ae 0%,
+    transparent 29%,
+    transparent 80%,
+    #1113 100%
+  );
+
+  box-shadow: inset 0 0 45px #0003;
+}
+
+.public-portfolio .avatar-art > img {
+  filter: grayscale(1) contrast(1.12);
+  object-fit: cover;
+  object-position: center 40%;
+
+  transform:
+    translate(var(--px), var(--py))
+    scale(1.045);
+
+  transition:
+    filter 0.5s ease,
+    transform 0.25s ease-out;
+}
+
+.public-portfolio .portrait:hover
+.avatar-art > img {
+  filter:
+    grayscale(1)
+    contrast(1.04)
+    brightness(1.05);
+}
+
+.public-portfolio .avatar-monogram {
+  min-height: 340px;
+
+  transform: translate(
+    var(--px),
+    var(--py)
+  );
+}
+
+.public-portfolio .avatar-monogram > span {
+  color: #c5c5c5;
+
+  font-size: clamp(110px, 14vw, 194px);
+  font-weight: 700;
+  letter-spacing: -0.11em;
+
+  background: linear-gradient(
+    145deg,
+    #fafafa 12%,
+    #bdbdbd 42%,
+    #696969 72%,
+    #d1d1d1 94%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 18px 22px #0009);
+  text-shadow: none;
+}
+
+.public-portfolio .portrait-orbit {
+  border-color: #c4c4c454;
+  box-shadow: 0 0 20px #ffffff05;
+}
+
+.public-portfolio .orbit-b {
+  border-color: #f5f5f539;
+}
+
+.public-portfolio .avatar-code {
+  color: #e4e4e4;
+  background: #1a1a1a;
+  border-color: #555;
+}
+
+.public-portfolio .portrait-caption {
+  padding: 22px 24px;
+  background: #151515;
+  border-top: 1px solid #303030;
+}
+
+.public-portfolio .portrait-caption h2 {
+  font-size: 23px;
+}
+
+.public-portfolio .portrait-caption p {
+  margin-top: 4px;
+  color: #b1b1b1;
+}
+
+/* ========================================
+   SOCIAL ICONS
+======================================== */
+
+.public-portfolio .icon-link {
+  background: #252525;
+  border-color: #444;
+  color: #e8e8e8;
+  border-radius: 9px;
+  width: 41px;
+  height: 41px;
+}
+
+.public-portfolio .icon-link:hover {
+  background: #e7e7e7;
+  border-color: #e7e7e7;
+  color: #111;
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   EDUCATION CARD
+======================================== */
+
+.public-portfolio .education-card {
+  grid-column: span 3;
+  min-height: 212px;
+
+  background: linear-gradient(
+    140deg,
+    #e6e6e2,
+    #bfbfbf
+  );
+
+  color: #111;
+  border-color: #bdbdbd;
+  padding: 24px;
+}
+
+.public-portfolio .education-card:hover {
+  border-color: #fff;
+}
+
+.public-portfolio .education-card p,
+.public-portfolio .education-card .small-muted,
+.public-portfolio .education-card .card-top > a {
+  color: #303030;
+}
+
+.public-portfolio .education-card .education-label {
+  font: 10px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.public-portfolio .education-card .education-mark {
+  font-size: 56px;
+  letter-spacing: -0.085em;
+}
+
+/* ========================================
+   TECH STACK
+======================================== */
+
+.public-portfolio .stack-card {
+  grid-column: span 6;
+  min-height: 212px;
+  padding: 24px;
+}
+
+.public-portfolio .stack-card h2,
+.public-portfolio .social-card h2 {
+  font-size: 23px;
+  letter-spacing: -0.045em;
+}
+
+.public-portfolio .stack-icons {
+  gap: 11px;
+  margin-top: 24px;
+}
+
+.public-portfolio .stack-symbol {
+  color: #e9e9e9;
+
+  background: linear-gradient(
+    145deg,
+    #303030,
+    #1f1f1f
+  );
+
+  border: 1px solid #414141;
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+}
+
+.public-portfolio .stack-item {
+  color: #c7c7c7;
+  font-size: 11px;
+}
+
+/* ========================================
+   SOCIAL CARD
+======================================== */
+
+.public-portfolio .social-card {
+  grid-column: span 3;
+  min-height: 212px;
+  gap: 10px;
+  padding: 24px;
+}
+
+.public-portfolio .social-card .card-top {
+  margin: 0;
+  color: #dcdcdc;
+}
+
+.public-portfolio .card-top > a {
+  color: #eaeaea;
+}
+
+.public-portfolio .card-top > a:hover {
+  color: #999;
+}
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.public-portfolio .section-block {
+  margin-top: 68px;
+}
+
+.public-portfolio .section-title {
+  margin-bottom: 23px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #303030;
+}
+
+.public-portfolio .section-title h2 {
+  font-size: clamp(35px, 4.5vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+}
+
+.public-portfolio .section-title h2 span,
+.public-portfolio .page-heading h1 span {
+  color: #888;
+}
+
+.public-portfolio .section-title p {
+  color: #aaa;
+}
+
+.public-portfolio .text-link {
+  color: #e8e8e8;
+  text-underline-offset: 5px;
+}
+
+.public-portfolio .text-link:hover {
+  color: #fff;
+}
+
+/* ========================================
+   PROJECT CARDS
+======================================== */
+
+.public-portfolio .project-grid {
+  gap: 12px;
+}
+
+.public-portfolio .project-card {
+  background: #151515;
+  padding: 0;
+}
+
+.public-portfolio .project-art {
+  height: 280px;
+  border-bottom-color: #333;
+  background: #212121;
+  filter: grayscale(1);
+}
+
+.public-portfolio .project-art:not(.screenshot) {
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    #424242,
+    #212121 55%,
+    #101010
+  );
+}
+
+.public-portfolio .art-orb {
+  background: radial-gradient(
+    circle,
+    #ffffff20,
+    transparent 65%
+  );
+}
+
+.public-portfolio .art-window {
+  width: 83%;
+  border-color: #777;
+  box-shadow: 0 24px 55px #000a;
+
+  transform:
+    perspective(950px)
+    rotateX(4deg)
+    rotateY(-9deg)
+    translate3d(
+      var(--px),
+      var(--py),
+      0
+    );
+
+  transition: transform 0.25s ease-out;
+}
+
+.public-portfolio .project-hit:hover .art-window {
+  transform:
+    perspective(950px)
+    rotateX(0)
+    rotateY(0)
+    translate3d(
+      var(--px),
+      var(--py),
+      0
+    )
+    scale(1.02);
+}
+
+.public-portfolio .project-art.screenshot {
+  filter: none;
+  padding: 12px;
+  background: #101010;
+}
+
+.public-portfolio .screenshot img {
+  border-radius: 10px;
+  object-position: top center;
+
+  filter:
+    grayscale(1)
+    contrast(1.04);
+
+  transition:
+    transform 0.5s ease,
+    filter 0.4s;
+}
+
+.public-portfolio .project-hit:hover
+.screenshot img {
+  transform: scale(1.035);
+
+  filter:
+    grayscale(1)
+    contrast(1.04)
+    brightness(1.08);
+}
+
+.public-portfolio .art-label {
+  color: #e1e1e1;
+  background: #0a0a0ae0;
+  font-size: 10px;
+}
+
+.public-portfolio .project-body {
+  padding: 27px;
+}
+
+.public-portfolio .project-meta {
+  color: #b7b7b7;
+  font-size: 10px;
+}
+
+.public-portfolio .project-body h3 {
+  font-size: 27px;
+}
+
+.public-portfolio .project-body h3 svg {
+  color: #e8e8e8;
+}
+
+.public-portfolio .project-hit:hover h3 {
+  color: white;
+}
+
+.public-portfolio .project-body p {
+  font-size: 14px;
+}
+
+.public-portfolio .tags span,
+.public-portfolio .pill {
+  color: #d7d7d7;
+  border-color: #414141;
+  background: #252525;
+  border-radius: 5px;
+}
+
+/* ========================================
+   LEARNING & JOURNAL
+======================================== */
+
+.public-portfolio .bottom-grid {
+  grid-template-columns: 1fr 2fr;
+  margin-top: 0;
+  gap: 12px;
+}
+
+.public-portfolio .section-icon {
+  background: #2b2b2b;
+  border: 1px solid #414141;
+  color: #e9e9e9;
+}
+
+.public-portfolio .learning-card {
+  min-height: 205px;
+  padding: 25px;
+}
+
+.public-portfolio .journal-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 25px;
+}
+
+.public-portfolio .journal-feature h2 {
+  font-size: 24px;
+}
+
+.public-portfolio .journal-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  border-top: 1px solid #393939;
+  padding-top: 13px;
+}
+
+.public-portfolio .journal-preview p {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.public-portfolio .journal-preview h3 {
+  font-size: 21px;
+}
+
+.public-portfolio .journal-preview:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ========================================
+   CONTACT BANNER
+======================================== */
+
+.public-portfolio .contact-banner {
+  min-height: 235px;
+  padding: 38px;
+
+  background: linear-gradient(
+    125deg,
+    #ededeb,
+    #c2c2c2
+  );
+
+  color: #0b0b0b;
+  border-color: #d6d6d6;
+  margin-top: 13px;
+}
+
+.public-portfolio .contact-banner:hover {
+  border-color: #fff;
+}
+
+.public-portfolio .contact-banner p {
+  color: #434343;
+}
+
+.public-portfolio .contact-banner h2 {
+  font-size: clamp(40px, 5.8vw, 78px);
+  letter-spacing: -0.08em;
+  max-width: 850px;
+  color: #111;
+}
+
+.public-portfolio .contact-banner h2 span {
+  font-style: normal;
+  color: #626262;
+}
+
+.public-portfolio .big-arrow {
+  border-color: #666;
+  color: #111;
+  width: 78px;
+  height: 78px;
+}
+
+.public-portfolio .big-arrow:hover {
+  background: #111;
+  color: #f5f5f5;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.public-portfolio .footer {
+  border-color: #303030;
+}
+
+.public-portfolio .footer-links a:hover {
+  color: #fff;
+}
+
+/* ========================================
+   INTERNAL PAGES
+======================================== */
+
+.public-portfolio .page {
+  padding-top: 66px;
+  padding-bottom: 80px;
+}
+
+.public-portfolio .page-heading {
+  max-width: 1050px;
+  margin-bottom: 36px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #303030;
+}
+
+.public-portfolio .page-heading h1 {
+  font-size: clamp(44px, 7vw, 96px);
+  letter-spacing: -0.08em;
+}
+
+.public-portfolio .page-heading p {
+  color: #b8b8b8;
+  font-size: 16px;
+  max-width: 720px;
+}
+
+/* ========================================
+   PROJECT FILTERS
+======================================== */
+
+.public-portfolio .filters button {
+  background: #191919;
+  border-color: #3e3e3e;
+  color: #c6c6c6;
+}
+
+.public-portfolio .filters button:hover {
+  border-color: #c4c4c4;
+}
+
+.public-portfolio .filters button.active {
+  background: #f0f0ee;
+  border-color: #f0f0ee;
+  color: #111;
+}
+
+/* ========================================
+   INPUTS & CONTACT FORM
+======================================== */
+
+.public-portfolio :is(
+  input,
+  textarea,
+  select
+) {
+  background: #101010;
+  border-color: #484848;
+  color: #ededed;
+}
+
+.public-portfolio :is(
+  input,
+  textarea,
+  select
+):focus {
+  border-color: #c1c1c1;
+}
+
+.public-portfolio .contact-info {
+  min-height: 300px;
+}
+
+.public-portfolio .form label {
+  color: #dedede;
+}
+
+.public-portfolio .notice {
+  border-color: #555;
+  background: #262626;
+  color: #ddd;
+}
+
+.public-portfolio .success {
+  color: #f1f1f1;
+}
+
+/* ========================================
+   PROJECT DETAILS
+======================================== */
+
+.public-portfolio .detail .card > .project-art {
+  height: clamp(240px, 44vw, 550px);
+  border-radius: 14px;
+}
+
+.public-portfolio .detail .screenshot img {
+  object-fit: contain;
+}
+
+.public-portfolio .back-link,
+.public-portfolio .lime-icon {
+  color: #dedede;
+}
+
+.public-portfolio .repo-link {
+  color: #f1f1f1;
+}
+
+/* ========================================
+   ABOUT & CERTIFICATIONS
+======================================== */
+
+.public-portfolio .about-avatar .avatar-art {
+  min-height: 320px;
+}
+
+.public-portfolio .certificate img {
+  background: #111;
+  filter: grayscale(1);
+}
+
+/* ========================================
+   JOURNAL PAGE
+======================================== */
+
+.public-portfolio .article-card {
+  min-height: 185px;
+}
+
+.public-portfolio .article-card h2 {
+  font-size: 28px !important;
+}
+
+.public-portfolio .article .long-copy {
+  max-width: 850px;
+  line-height: 1.9;
+  font-size: 16px;
+  color: #c4c4c4;
+}
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1060px) {
+  .public-portfolio .hero {
+    min-height: 460px;
+    padding: 34px 27px 20px;
+  }
+
+  .public-portfolio .portrait {
+    min-height: 460px;
+  }
+
+  .public-portfolio .education-card {
+    grid-column: span 4;
+  }
+
+  .public-portfolio .stack-card {
+    grid-column: span 8;
+  }
+
+  .public-portfolio .social-card {
+    grid-column: span 12;
+
+    display: flex;
+    flex-direction: row;
+
+    min-height: 105px;
+    align-items: center;
+  }
+
+  .public-portfolio .social-card .card-top {
+    min-width: 75px;
+    gap: 12px;
+  }
+
+  .public-portfolio .social-card .socials {
+    margin: 0;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 760px) {
+  .public-portfolio .container,
+  .public-portfolio .nav-shell {
+    padding-inline: 16px;
+  }
+
+  .public-portfolio .nav-shell {
+    padding-block: 12px;
+  }
+
+  .public-portfolio .nav-links {
+    background: #151515;
+    border-color: #424242;
+  }
+
+  .public-portfolio .home {
+    padding-top: 23px;
+    padding-bottom: 42px;
+  }
+
+  .public-portfolio .hero,
+  .public-portfolio .portrait {
+    grid-column: span 12;
+  }
+
+  .public-portfolio .hero {
+    padding: 29px 23px 19px;
+    min-height: 410px;
+  }
+
+  .public-portfolio .hero h1 {
+    font-size: clamp(53px, 13vw, 86px);
+    margin-block: 25px 16px;
+  }
+
+  .public-portfolio .hero-bio {
+    line-height: 1.7;
+  }
+
+  .public-portfolio .hero-decor {
+    right: -100%;
+  }
+
+  .public-portfolio .portrait {
+    min-height: 385px;
+  }
+
+  .public-portfolio .avatar-art,
+  .public-portfolio .avatar-monogram {
+    min-height: 300px;
+  }
+
+  .public-portfolio .avatar-monogram > span {
+    font-size: clamp(110px, 30vw, 175px);
+  }
+
+  .public-portfolio .education-card {
+    grid-column: span 5;
+    padding: 17px;
+  }
+
+  .public-portfolio .stack-card {
+    grid-column: span 7;
+    padding: 17px;
+  }
+
+  .public-portfolio .stack-icons {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .public-portfolio .stack-item {
+    font-size: 10px;
+  }
+
+  .public-portfolio .social-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .public-portfolio .social-card .card-top {
+    width: 100%;
+  }
+
+  .public-portfolio .section-block {
+    margin-top: 46px;
+  }
+
+  .public-portfolio .section-title {
+    padding-bottom: 13px;
+    align-items: flex-end;
+  }
+
+  .public-portfolio .section-title h2 {
+    font-size: clamp(34px, 8vw, 50px);
+  }
+
+  .public-portfolio .project-art {
+    height: 235px;
+  }
+
+  .public-portfolio .project-body {
+    padding: 21px;
+  }
+
+  .public-portfolio .project-body h3 {
+    font-size: 24px;
+  }
+
+  .public-portfolio .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .public-portfolio .contact-banner {
+    min-height: 190px;
+    padding: 24px;
+  }
+
+  .public-portfolio .contact-banner h2 {
+    font-size: clamp(35px, 8.5vw, 55px);
+  }
+
+  .public-portfolio .big-arrow {
+    width: 57px;
+    height: 57px;
+  }
+
+  .public-portfolio .big-arrow svg {
+    width: 29px;
+  }
+
+  .public-portfolio .page {
+    padding-block: 44px 55px;
+  }
+
+  .public-portfolio .page-heading {
+    margin-bottom: 25px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 520px) {
+  .public-portfolio .education-card,
+  .public-portfolio .stack-card {
+    grid-column: span 12;
+  }
+
+  .public-portfolio .education-card {
+    min-height: 176px;
+  }
+
+  .public-portfolio .stack-icons {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .public-portfolio .stack-item {
+    font-size: 12px;
+  }
+
+  .public-portfolio .section-title .text-link {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .public-portfolio .hero-footer {
+    font-size: 9px;
+    gap: 7px;
+  }
+
+  .public-portfolio .contact-banner {
+    gap: 13px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY & TOUCH DEVICES
+======================================== */
+
+@media (hover: none),
+       (prefers-reduced-motion: reduce) {
+  .public-portfolio .card::before {
+    opacity: 0 !important;
+  }
+
+  .public-portfolio .card:hover {
+    border-color: #313131;
+    box-shadow: 0 12px 34px #0003;
+  }
+
+  .public-portfolio .hero-decor,
+  .public-portfolio .avatar-monogram {
+    transform: none;
+  }
+
+  .public-portfolio .art-window,
+  .public-portfolio .project-hit:hover .art-window {
+    transform: none;
+  }
+}

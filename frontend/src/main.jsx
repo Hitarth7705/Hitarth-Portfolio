@@ -1,14 +1,21 @@
 import React,{useEffect,useState,createContext,useContext,lazy,Suspense} from 'react';
 import {createRoot} from 'react-dom/client';
 import {BrowserRouter,Routes,Route,NavLink,Link,useLocation,useParams} from 'react-router-dom';
-import {motion,useReducedMotion,AnimatePresence} from 'framer-motion';
+import {
+  motion,
+  useReducedMotion,
+  useMotionValue,
+  useSpring,
+  AnimatePresence,
+} from "framer-motion";
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import {ArrowUpRight,ArrowRight,ArrowDown,Download,Code2,Github,Linkedin,Mail,MapPin,GraduationCap,Menu,X,BookOpen,Layers3,Database,Terminal,Monitor,CheckCircle2,ExternalLink,ChevronRight,Instagram,FileText,Globe,Sun,Command,Clock,ChartNoAxesColumn,MessageCircle,AlertCircle} from 'lucide-react';
 import seed from './data/portfolio.json';
 import {request,assetUrl} from './api';
 const Admin=lazy(()=>import('./Admin'));
-import './style.css';
+import "./style.css";
+import "./cinematic.css";
 const PortfolioContext=createContext(null);
 const usePortfolio=()=>useContext(PortfolioContext);
 const nav=[['/','Home'],['/work','Work'],['/about','About'],['/journal','Journal'],['/contact','Contact']];
@@ -40,10 +47,126 @@ function ScrollManager(){
   },[pathname,reduced]);
   return null;
 }
-function Card({className='',children,delay=0,...rest}){
-  const reduced=useReducedMotion();
-  function handleMove(e){if(reduced)return;const b=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--x',(e.clientX-b.left)+'px');e.currentTarget.style.setProperty('--y',(e.clientY-b.top)+'px');}
-  return <motion.div className={'card '+className} onPointerMove={handleMove} initial={reduced?false:{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.45,delay,ease:[0.22,1,0.36,1]}} {...rest}>{children}</motion.div>;
+function Card({
+  className = "",
+  children,
+  delay = 0,
+  ...rest
+}) {
+  const reduced = useReducedMotion();
+
+  const canTilt =
+    /\b(hero|portrait|education-card|stack-card|social-card|project-card|learning-card|contact-banner|about-avatar|certificate|journal-feature)\b/.test(
+      className
+    ) && !reduced;
+
+  const rotateX = useMotionValue(0);
+  const rotateY = useMotionValue(0);
+
+  const springX = useSpring(rotateX, {
+    stiffness: 180,
+    damping: 24,
+    mass: 0.55,
+  });
+
+  const springY = useSpring(rotateY, {
+    stiffness: 180,
+    damping: 24,
+    mass: 0.55,
+  });
+
+  function reset(e) {
+    rotateX.set(0);
+    rotateY.set(0);
+
+    e.currentTarget.style.setProperty("--px", "0px");
+    e.currentTarget.style.setProperty("--py", "0px");
+    e.currentTarget.style.setProperty("--shine", "0");
+  }
+
+  function handleMove(e) {
+    if (reduced || e.pointerType !== "mouse") return;
+
+    const bounds = e.currentTarget.getBoundingClientRect();
+
+    const x = Math.max(
+      -0.5,
+      Math.min(
+        0.5,
+        (e.clientX - bounds.left) / bounds.width - 0.5
+      )
+    );
+
+    const y = Math.max(
+      -0.5,
+      Math.min(
+        0.5,
+        (e.clientY - bounds.top) / bounds.height - 0.5
+      )
+    );
+
+    const magnitude = className.includes("hero") ? 5 : 8;
+
+    if (canTilt) {
+      rotateX.set(-y * magnitude);
+      rotateY.set(x * magnitude);
+    }
+
+    e.currentTarget.style.setProperty(
+      "--x",
+      `${e.clientX - bounds.left}px`
+    );
+
+    e.currentTarget.style.setProperty(
+      "--y",
+      `${e.clientY - bounds.top}px`
+    );
+
+    e.currentTarget.style.setProperty("--px", `${x * 15}px`);
+    e.currentTarget.style.setProperty("--py", `${y * 15}px`);
+    e.currentTarget.style.setProperty("--shine", "1");
+  }
+
+  return (
+    <motion.div
+      className={`card ${className}`}
+      onPointerMove={handleMove}
+      onPointerLeave={reset}
+      style={
+        canTilt
+          ? {
+              rotateX: springX,
+              rotateY: springY,
+              transformPerspective: 1100,
+            }
+          : undefined
+      }
+      initial={
+        reduced
+          ? false
+          : {
+              opacity: 0,
+              y: 24,
+            }
+      }
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
+      viewport={{
+        once: true,
+        amount: 0.12,
+      }}
+      transition={{
+        duration: 0.62,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      {...rest}
+    >
+      {children}
+    </motion.div>
+  );
 }
 function ButtonLink({to,children,secondary=false,...props}){const cls='button '+(secondary?'secondary':'primary');return to.startsWith('/')?<Link className={cls} to={to} {...props}>{children}</Link>:<a className={cls} href={to} target="_blank" rel="noreferrer" {...props}>{children}</a>;}
 function External({href,children,className='icon-link',label}){return href?<a className={className} href={href} target="_blank" rel="noreferrer" aria-label={label}>{children}</a>:null;}
@@ -88,21 +211,348 @@ function TechStack({skills,compact=false}){
   if(compact)return <div className="stack-icons">{compactSkills.map((s,i)=><div className="stack-item" key={i}><span className="stack-symbol">{s.name==='React'?'⚛':s.name.includes('Mongo')?'M':s.name.includes('JavaScript')?'JS':s.name.split(/[ .&]/)[0].slice(0,2)}</span><span>{s.name}</span></div>)}</div>;
   return <div className="skill-grid">{groups.map((g,i)=><Card key={g} delay={i*.045}><div className="section-icon">{g==='Frontend'?<Monitor/>:g==='Backend'?<Terminal/>:g==='Databases'?<Database/>:<Layers3/>}</div><h3>{g}</h3><div className="tags">{skills.filter(s=>s.group===g).map((s,j)=><span key={j}>{s.name}</span>)}</div></Card>)}</div>;
 }
-function Home(){
-  const {data:{profile,projects,skills,certifications}}=usePortfolio();
-  const ordered=[...projects].sort((a,b)=>a.order-b.order);const featured=ordered.filter(p=>p.featured);const showcase=(featured.length?featured:ordered).slice(0,2);
-  return <main className="container home">
-    <div className="home-top"><p><span className="status-dot"/> {profile.availability||'Developer portfolio'}</p><p>{profile.location&&<><MapPin size={14}/> {profile.location}</>}</p></div>
-    <section className="bento" aria-label="Introduction">
-      <Card className="hero" delay={.04}><div className="hero-decor"/><div className="hero-content"><p className="eyebrow">Hello, I'm {profile.name} <span className="wave">✳</span></p><h1>{profile.headline.replace(/\.$/,'')}<span>.</span></h1><p className="hero-lead">{profile.tagline}</p><p className="hero-bio">{profile.bio}</p><div className="hero-actions"><ButtonLink to="/work">Explore my work <ArrowUpRight size={19}/></ButtonLink><ResumeButton profile={profile}/></div></div><div className="hero-footer"><span><Code2 size={16}/> MERN STACK</span></div></Card>
-      <Card className="portrait" delay={.08}><Avatar profile={profile}/><div className="portrait-caption"><div><h2>{profile.name}</h2><p>MCA · Full Stack Development</p></div><Link to="/about" className="icon-link" aria-label="About Hitarth"><ArrowUpRight/></Link></div></Card>
-      <Card className="education-card" delay={.12}><div className="card-top"><GraduationCap size={25}/><Link to="/about" aria-label="Education"><ArrowUpRight size={19}/></Link></div><div><span className="education-mark">MCA</span><p>{profile.education[0]?.title||'My education'}</p><span className="small-muted">{profile.education[0]?.period||''}</span></div></Card>
-      <Card className="stack-card" delay={.16}><div className="card-top"><div><h2>My digital toolbox</h2><p>Technologies I work with</p></div><Link to="/about#skills" aria-label="All skills"><ArrowUpRight size={22}/></Link></div><TechStack skills={skills} compact/></Card>
-      <Card className="social-card" delay={.2}><div className="card-top"><Github size={26}/></div><h2>Find me online.</h2><p>Code, connect and collaborate.</p><Socials profile={profile}/></Card>
-    </section>
-    <section className="section-block"><div className="section-title"><div><h2>Selected work<span>.</span></h2><p>Projects built around real problems.</p></div><Link className="text-link" to="/work">All projects <ArrowRight size={17}/></Link></div><div className="project-grid">{showcase.map((p,i)=><ProjectCard key={p.slug} project={p} delay={i*.06}/>)}</div>{!showcase.length&&<p className="empty">Projects will appear here once added.</p>}</section>
-    <section className="bottom-grid"><Card className="learning-card"><div className="card-top"><div className="section-icon"><BookOpen/></div><Link to="/about#certifications" aria-label="View certifications"><ArrowUpRight/></Link></div><div><h2>Always learning.</h2><p>{certifications.length} certifications listed · More to come.</p></div></Card><ContactBanner profile={profile}/></section>
-  </main>;
+function Home() {
+  const {
+    data: {
+      profile,
+      projects,
+      skills,
+      certifications,
+      posts,
+    },
+  } = usePortfolio();
+
+  const ordered = [...projects].sort(
+    (a, b) => a.order - b.order
+  );
+
+  const featured = ordered.filter((p) => p.featured);
+
+  const showcase = (
+    featured.length ? featured : ordered
+  ).slice(0, 2);
+
+  const recent = [...posts]
+    .sort(
+      (a, b) =>
+        new Date(b.date || 0) -
+        new Date(a.date || 0)
+    )
+    .slice(0, 2);
+
+  const education = profile.education[0];
+
+  return (
+    <main className="container home">
+      <div className="home-top">
+        <p>
+          <span className="status-dot" />
+          {profile.availability || "Developer portfolio"}
+        </p>
+
+        <p>
+          {profile.location && (
+            <>
+              <MapPin size={14} />
+              {profile.location}
+            </>
+          )}
+        </p>
+      </div>
+
+      {/* HERO BENTO GRID */}
+
+      <section
+        className="bento"
+        aria-label="Introduction"
+      >
+        <Card className="hero" delay={0.04}>
+          <div
+            className="hero-decor"
+            aria-hidden="true"
+          />
+
+          <div className="hero-content">
+            <p className="eyebrow">
+              <span className="hero-line" />
+              {profile.headline.replace(/\.$/, "")}
+            </p>
+
+            <h1>
+              {profile.name}
+              <span>.</span>
+            </h1>
+
+            <p className="hero-lead">
+              {profile.tagline}
+            </p>
+
+            <p className="hero-bio">
+              {profile.bio}
+            </p>
+
+            <div className="hero-actions">
+              <ButtonLink to="/work">
+                Explore my work
+                <ArrowUpRight size={19} />
+              </ButtonLink>
+
+              <ResumeButton profile={profile} />
+            </div>
+          </div>
+
+          <div className="hero-footer">
+            <span>
+              <Code2 size={16} />
+              MERN Stack
+            </span>
+
+            <Link to="/about">
+              About me
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        </Card>
+
+        {/* PROFILE IMAGE */}
+
+        <Card className="portrait" delay={0.08}>
+          <Avatar profile={profile} />
+
+          <div className="portrait-caption">
+            <div>
+              <h2>{profile.name}</h2>
+              <p>{profile.headline}</p>
+            </div>
+
+            <Link
+              to="/about"
+              className="icon-link"
+              aria-label="About Hitarth"
+            >
+              <ArrowUpRight />
+            </Link>
+          </div>
+        </Card>
+
+        {/* EDUCATION */}
+
+        <Card className="education-card" delay={0.08}>
+          <div className="card-top">
+            <GraduationCap size={25} />
+
+            <Link
+              to="/about"
+              aria-label="Education"
+            >
+              <ArrowUpRight size={19} />
+            </Link>
+          </div>
+
+          <div>
+            <p className="education-label">
+              Education
+            </p>
+
+            <h2 className="education-mark">
+              {education?.title?.match(/\bMCA\b/)
+                ? "MCA"
+                : "Studies"}
+            </h2>
+
+            <p>
+              {education?.title || "My education"}
+            </p>
+
+            <span className="small-muted">
+              {education?.period || ""}
+            </span>
+          </div>
+        </Card>
+
+        {/* TECH STACK */}
+
+        <Card className="stack-card" delay={0.12}>
+          <div className="card-top">
+            <div>
+              <h2>My tech stack</h2>
+              <p>Technologies I work with</p>
+            </div>
+
+            <Link
+              to="/about#skills"
+              aria-label="All skills"
+            >
+              <ArrowUpRight size={22} />
+            </Link>
+          </div>
+
+          <TechStack skills={skills} compact />
+        </Card>
+
+        {/* SOCIAL LINKS */}
+
+        <Card className="social-card" delay={0.16}>
+          <div className="card-top">
+            <Github size={25} />
+
+            <Link
+              to="/contact"
+              aria-label="Connect with Hitarth"
+            >
+              <ArrowUpRight size={20} />
+            </Link>
+          </div>
+
+          <div>
+            <h2>Find me online.</h2>
+            <p>Code, connect and collaborate.</p>
+          </div>
+
+          <Socials profile={profile} />
+        </Card>
+      </section>
+
+      {/* FEATURED PROJECTS */}
+
+      <section className="section-block">
+        <div className="section-title">
+          <div>
+            <h2>
+              Selected work<span>.</span>
+            </h2>
+
+            <p>Projects built around real problems.</p>
+          </div>
+
+          <Link className="text-link" to="/work">
+            All projects
+            <ArrowRight size={17} />
+          </Link>
+        </div>
+
+        <div className="project-grid">
+          {showcase.map((project, index) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              delay={index * 0.09}
+            />
+          ))}
+        </div>
+
+        {!showcase.length && (
+          <p className="empty">
+            Projects will appear here once added.
+          </p>
+        )}
+      </section>
+
+      {/* CERTIFICATIONS AND JOURNAL */}
+
+      <section className="section-block latest-section">
+        <div className="section-title">
+          <div>
+            <h2>
+              Beyond the code<span>.</span>
+            </h2>
+          </div>
+
+          {recent.length > 0 && (
+            <Link className="text-link" to="/journal">
+              Journal
+              <ArrowRight size={17} />
+            </Link>
+          )}
+        </div>
+
+        <div className="bottom-grid">
+          <Card className="learning-card">
+            <div className="card-top">
+              <div className="section-icon">
+                <BookOpen />
+              </div>
+
+              <Link
+                to="/about#certifications"
+                aria-label="View certifications"
+              >
+                <ArrowUpRight />
+              </Link>
+            </div>
+
+            <div>
+              <h2>Always learning.</h2>
+
+              <p>
+                {certifications.length}{" "}
+                {certifications.length === 1
+                  ? "certification"
+                  : "certifications"}{" "}
+                listed
+              </p>
+            </div>
+          </Card>
+
+          {/* LATEST JOURNAL ARTICLES */}
+
+          {recent.length > 0 ? (
+            <Card className="journal-feature">
+              <div className="card-top">
+                <h2>Latest journal articles</h2>
+                <BookOpen size={23} />
+              </div>
+
+              {recent.map((post) => (
+                <Link
+                  className="journal-preview"
+                  to={`/journal/${post.slug}`}
+                  key={post.slug}
+                >
+                  <div>
+                    <p>{post.date || "Journal"}</p>
+                    <h3>{post.title}</h3>
+                  </div>
+
+                  <ArrowUpRight size={22} />
+                </Link>
+              ))}
+            </Card>
+          ) : (
+            <Card className="journal-feature">
+              <div className="card-top">
+                <BookOpen size={23} />
+
+                <Link
+                  to="/journal"
+                  aria-label="View journal"
+                >
+                  <ArrowUpRight />
+                </Link>
+              </div>
+
+              <h2>My journal.</h2>
+
+              <p>
+                Notes from my development and
+                learning journey.
+              </p>
+
+              <Link
+                className="text-link"
+                to="/journal"
+              >
+                Explore the journal
+                <ArrowRight size={17} />
+              </Link>
+            </Card>
+          )}
+        </div>
+      </section>
+
+      <ContactBanner profile={profile} />
+    </main>
+  );
 }
 function ContactBanner({profile}){return <Card className="contact-banner"><div><p>Have a project in mind?</p><h2>Let's create something<span> together.</span></h2></div><Link to="/contact" aria-label="Get in touch" className="big-arrow"><ArrowUpRight size={37}/></Link></Card>;}
 function GitHubRepos(){
@@ -147,10 +597,100 @@ function Contact(){
 }
 function Footer(){const {data:{profile},live}=usePortfolio();return <footer className="footer container"><div><Link className="brand" to="/"><img src="/mark.svg" alt="" width="30" height="30"/><span>hitarth<span>.</span></span></Link><p>© {new Date().getFullYear()} {profile.name}. Designed & built with MERN.</p></div><div className="footer-right"><Socials profile={profile}/><div className="footer-links"><Link to="/admin">Admin</Link>{!live&&<span>Preview content</span>}</div></div></footer>;}
 function NotFound(){return <main className="container page"><Card className="empty-state"><h1>Page not found.</h1><p>The page may have moved or been removed.</p><ButtonLink to="/">Back to home <ArrowRight size={17}/></ButtonLink></Card></main>;}
-function PublicSite(){
-  const location=useLocation();
-  useEffect(()=>{const label=nav.find(([path])=>path===location.pathname)?.[1];document.title=(label&&label!=='Home'?label+' | ':'')+'Hitarth Purani — Developer Portfolio';if(location.hash){const id=location.hash.slice(1);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'instant'}));}},[location.pathname,location.hash]);
-  return <PortfolioProvider><Header/><AnimatePresence mode="wait"><motion.div key={location.pathname} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.15}}><Routes location={location}><Route index element={<Home/>}/><Route path="work" element={<Work/>}/><Route path="work/:slug" element={<ProjectDetail/>}/><Route path="about" element={<About/>}/><Route path="journal" element={<Journal/>}/><Route path="journal/:slug" element={<Article/>}/><Route path="contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></motion.div></AnimatePresence><Footer/></PortfolioProvider>;
+function PublicSite() {
+  const location = useLocation();
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    const label = nav.find(
+      ([path]) => path === location.pathname
+    )?.[1];
+
+    document.title =
+      (label && label !== "Home"
+        ? `${label} | `
+        : "") +
+      "Hitarth Purani — Developer Portfolio";
+
+    if (location.hash) {
+      const id = location.hash.slice(1);
+
+      requestAnimationFrame(() => {
+        document
+          .getElementById(id)
+          ?.scrollIntoView({
+            behavior: "instant",
+          });
+      });
+    }
+  }, [location.pathname, location.hash]);
+
+  return (
+    <PortfolioProvider>
+      <div className="public-portfolio">
+        <Header />
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            initial={
+              reduced
+                ? false
+                : { opacity: 0 }
+            }
+            animate={{ opacity: 1 }}
+            exit={{
+              opacity: reduced ? 1 : 0,
+            }}
+            transition={{
+              duration: reduced ? 0 : 0.18,
+            }}
+          >
+            <Routes location={location}>
+              <Route index element={<Home />} />
+
+              <Route
+                path="work"
+                element={<Work />}
+              />
+
+              <Route
+                path="work/:slug"
+                element={<ProjectDetail />}
+              />
+
+              <Route
+                path="about"
+                element={<About />}
+              />
+
+              <Route
+                path="journal"
+                element={<Journal />}
+              />
+
+              <Route
+                path="journal/:slug"
+                element={<Article />}
+              />
+
+              <Route
+                path="contact"
+                element={<Contact />}
+              />
+
+              <Route
+                path="*"
+                element={<NotFound />}
+              />
+            </Routes>
+          </motion.div>
+        </AnimatePresence>
+
+        <Footer />
+      </div>
+    </PortfolioProvider>
+  );
 }
 function App(){return <BrowserRouter><ScrollManager/><Routes><Route path="/admin/*" element={<Suspense fallback={<div className="container page">Loading admin…</div>}><Admin/></Suspense>}/><Route path="/*" element={<PublicSite/>}/></Routes></BrowserRouter>;}
 createRoot(document.getElementById('root')).render(<App/>);
